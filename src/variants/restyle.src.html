@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMOS: Chips Made by Olin Students</title>
+<meta name="claude:search" content="The website of CMOS (Chips Made by Olin Students), a student-run project at Olin College of Engineering building a small chip fab out of open-source tools. A short page: what the project is, its goal of educating the next generation of semiconductor professionals, the three things it stands for, and how to join. One narrow column on warm paper: the logo, a short intro, a wafer map whose dies spell cmos, then label-left sections with small lowercase monospace labels. A club or project landing page.">
+<meta name="description" content="CMOS is a student-run project at Olin College of Engineering. We're building a small chip fab out of open-source tools, so that any undergrad can make a chip by hand.">
+<meta name="theme-color" content="#FBF9F3">
+<link rel="icon" href="data:image/svg+xml,{{FAVICON}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Martian+Mono:wght@400;800&display=swap" rel="stylesheet">
+<style>
+/* cmos: chips made by olin students
+   dead simple: one column, one text size, a label column on the left.
+   inter for text, martian mono (the logo's face) for the small labels, sentence case.
+   colors from the cmos logo kit; magenta and lime stay on the dies. */
+:root {
+  --paper: #FBF9F3; --ink: #1C1B17; --muted: #7A776D; --rule: #E4E0D4;
+  --link: #00458C;                     /* olin dark blue */
+  --logo: #00458C;
+  --die: #E4E0D4; --pass: #00458C;
+  --bin1: #009BDF; --bin2: #ED037C; --bin3: #C0D028;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 4.5rem 1.5rem 3rem;
+  font: 400 15px/1.65 var(--font);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  background: var(--paper);
+}
+::selection { background: color-mix(in srgb, #009BDF 25%, var(--paper)); }
+h1, h2, h3 { margin: 0; font-size: inherit; line-height: inherit; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+a.hl { color: var(--ink); text-decoration: none; background: color-mix(in srgb, #009BDF 17%, var(--paper)); border-radius: 2px; padding: 0 3px; }
+a.hl:hover { background: color-mix(in srgb, #009BDF 30%, var(--paper)); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: .75rem; background: var(--ink); color: var(--paper); padding: .4rem .7rem; z-index: 10; }
+
+/* small mono labels: section names, nav, footer */
+.label { font: 800 11px/2.25 var(--mono); color: var(--link); }
+.arrow { display: inline-block; width: .8em; height: .8em; margin-left: .2em; vertical-align: -.05em; transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+a:hover .arrow { transform: translate(.15em, -.15em); }
+.die { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 1.5px; }
+.die.b1 { background: var(--bin1); } .die.b2 { background: var(--bin2); } .die.b3 { background: var(--bin3); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  {{SYMBOLS}}
+  <symbol id="arrow" viewBox="0 0 12 12"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<style>
+/* top: a dark blue band like the footer, the reversed lockup on the left and the links on the right,
+   lined up with the page's column */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem;
+  margin: -4.5rem calc(50% - 50vw) 3.5rem; padding: 1.25rem max(1.5rem, calc(50vw - 20.5rem));
+  background: #00458C; color: #FFFFFF; }
+.brand { display: inline-flex; color: #FFFFFF; line-height: 0; }
+.brand svg { display: block; width: 180px; height: auto; }
+.nav { display: flex; align-items: center; gap: 1.75rem; font: 800 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.nav a { color: #FFFFFF; text-decoration: none; white-space: nowrap; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+/* pill buttons: lowercase, fully rounded, the one shape every call to action shares */
+.pill { display: inline-flex; align-items: center; gap: .1em; padding: .55rem 1.05rem; border: 1.5px solid currentColor; border-radius: 999px;
+  font: 800 12px/1.2 var(--mono); text-transform: none; letter-spacing: 0; text-decoration: none; white-space: nowrap;
+  transition: background-color .2s cubic-bezier(.2, .8, .2, 1), color .2s cubic-bezier(.2, .8, .2, 1); }
+.nav .pill { border-color: #FFFFFF; background: #FFFFFF; color: #00458C; }
+.nav .pill:hover { background: transparent; color: #FFFFFF; text-decoration: none; }
+.pill.solid { border-color: #00458C; background: #00458C; color: #FFFFFF; }
+.pill.solid:hover { background: transparent; color: #00458C; }
+</style>
+<header class="top">
+  <a class="brand" href="#top" aria-label="CMOS, top of page">
+    <svg viewBox="0 0 348.76 120" aria-hidden="true" focusable="false"><use href="#lockup"/></svg>
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="https://cmos.gitbook.io/olin">Docs<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="https://discord.gg/Py6aJ8su">Discord<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="pill" href="#join">join us</a>
+  </nav>
+</header>
+
+<main id="main">
+<style>
+/* intro: name, headline and lede, then the wafer map whose passing dies spell the name */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 0 2rem; align-items: center; margin: 0 0 3.5rem; }
+.intro h1 { margin-bottom: 1rem; font-size: clamp(2rem, 5.5vw, 2.75rem); line-height: 1.05; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+.intro .lede { margin-bottom: 1.5rem; }
+.wafer { width: 100%; margin: 0; }.wafer svg { display: block; width: 100%; height: auto; }
+.wafer path { fill: none; stroke-width: 8; stroke-dasharray: 8 2; }
+.wafer .plain { stroke: var(--die); }
+.wafer .pass { stroke: var(--pass); }
+.wafer .edge { stroke: var(--rule); stroke-width: 1px; stroke-dasharray: none; vector-effect: non-scaling-stroke; }
+.wafer .b1 { fill: var(--bin1); } .wafer .b2 { fill: var(--bin2); } .wafer .b3 { fill: var(--bin3); }
+@media (prefers-reduced-motion: no-preference) {
+  /* one move on load: the binned dies get sorted, in probe order */
+  .wafer rect { animation: binned .45s ease-out calc(.5s + var(--i) * 80ms) both; }
+  @keyframes binned { from { fill: var(--die); } }
+}
+</style>
+<section class="intro" id="top" aria-labelledby="hero-t">
+  <div>
+    <h1 id="hero-t">Make a chip by hand.</h1>
+    <p class="lede">CMOS is a student-run project at Olin College of Engineering. We're building a small chip fab out of open-source tools, so that any undergrad can take a chip from design to finished die, by hand.</p>
+    <a class="pill solid" href="https://discord.gg/Py6aJ8su">build with us<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <figure class="wafer">
+    {{WAFER}}  </figure>
+</section>
+
+<style>
+/* each section: a small label on the left, the text on the right */
+.sec { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1.5rem; margin-bottom: 2rem; }
+.first-goal { margin-bottom: 1.5em; }
+.first-goal b { font-weight: 600; }
+.defs > li { display: grid; grid-template-columns: 9px minmax(0, 1fr); gap: 0 .75rem; margin-bottom: 1em; }
+.defs > li:last-child { margin-bottom: 0; }
+.defs .die { margin-top: .55em; }
+.defs h3 { font-weight: 600; }
+.defs p { grid-column: 2; }
+.join-cta { margin-top: 1.25rem; }
+</style>
+<section class="sec" id="goal" aria-labelledby="goal-t">
+  <h2 class="label" id="goal-t">Our goal</h2>
+  <div>
+    <p class="first-goal"><b>We want to educate the next generation of semiconductor professionals.</b> We're building a fab where Olin students learn how chips are made by making them, from design to finished die.</p>
+    <ul class="defs">
+      <li><span class="die b1" aria-hidden="true"></span><h3>By hand</h3><p>Most engineers who design chips never watch one get made. We want students to run every step themselves.</p></li>
+      <li><span class="die b2" aria-hidden="true"></span><h3>Open-source</h3><p>We build on <a href="https://docs.hackerfab.org/">Hacker Fab<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>, the open-source fab project from Carnegie Mellon, and we publish whatever we change.</p></li>
+      <li><span class="die b3" aria-hidden="true"></span><h3>From zero</h3><p>We're starting from nothing and writing it all down, from safety sign-off to the prices we actually paid.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="join" aria-labelledby="join-t">
+  <h2 class="label" id="join-t">Join</h2>
+  <div>
+    <p>We're just getting started, so most of the interesting decisions are still open. You don't need fab experience. If you want to build tools, write docs, or just see how a chip gets made, join us on Discord. Say hi and ask us what you can start working on. Everyone starts somewhere.</p>
+    <p class="join-cta"><a class="pill solid" href="https://discord.gg/Py6aJ8su">join the discord<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+  </div>
+</section>
+</main>
+
+<style>
+/* footer: the original dark blue band, a strip of dies along its top edge,
+   then the logo in the label column and three lines beside it, on the same grid as the sections */
+.foot { margin: 4rem calc(50% - 50vw) -3rem; background: #00458C; color: #FFFFFF; font: 400 11px/1.6 var(--mono); }
+.strip { height: 13px; overflow: hidden; padding-top: 10px; box-sizing: content-box; }
+.strip svg { display: block; }
+.strip path { fill: none; stroke: #009BDF; stroke-width: 13; stroke-dasharray: 13 3; }
+.strip .b1 { fill: #FFFFFF; } .strip .b2 { fill: #ED037C; } .strip .b3 { fill: #C0D028; }
+.foot-in { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem 1.5rem; align-items: start; max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+.foot-in > svg { display: block; width: 100%; max-width: 7rem; height: auto; color: #FFFFFF; }
+.foot-in p { margin: 0; color: rgba(255, 255, 255, .82); }
+.foot-in .motto { margin-bottom: .5rem; font-size: 13px; font-weight: 800; color: #FFFFFF; }
+.foot .where { color: #FFFFFF; }
+.foot .where > * { display: block; }
+.foot .where .school { width: fit-content; color: #FFFFFF; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; }
+.foot .where .school:hover { text-decoration-color: #FFFFFF; }
+.foot .where .town { color: rgba(255, 255, 255, .7); }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.foot-cols h2 { margin-bottom: .5rem; font: 800 10px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #C0D028; }
+.foot-cols li + li { margin-top: .25rem; }
+.foot-cols a { color: #FFFFFF; text-decoration-color: rgba(255, 255, 255, .35); }
+.foot-cols a:hover { text-decoration-color: #FFFFFF; }
+.foot :focus-visible { outline-color: #FFFFFF; }
+@media (max-width: 34rem) { .foot-in { grid-template-columns: 1fr; } }
+</style>
+<footer class="foot">
+  <div class="strip" aria-hidden="true">{{STRIP_B}}</div>
+  <div class="foot-in">
+    <svg viewBox="0 0 348.76 120" role="img" aria-label="CMOS"><use href="#lockup"/></svg>
+    <div>
+      <p class="motto">Chips Made by Olin Students</p>
+      <p class="where"><a class="school" href="https://www.olin.edu/">Olin College of Engineering</a><span class="town">Needham, Massachusetts</span></p>
+      <div class="foot-cols">
+        <nav aria-labelledby="more-t"><h2 id="more-t">More from us</h2>
+          <ul><li><a href="https://cmos.gitbook.io/olin">Docs</a></li><li><a href="https://docs.hackerfab.org/">Hacker Fab</a></li></ul></nav>
+        <nav aria-labelledby="find-t"><h2 id="find-t">Find us on</h2>
+          <ul><li><a href="https://discord.gg/Py6aJ8su">Discord</a></li><li><a href="https://x.com/buildingcmos">X</a></li><li><a href="https://github.com/buildingcmos">GitHub</a></li></ul></nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+@media (max-width: 34rem) {
+  body { padding-top: 3rem; }
+  .top { margin-top: -3rem; margin-bottom: 2.5rem; }
+  .intro { grid-template-columns: minmax(0, 1fr); margin-bottom: 2.5rem; }
+  .wafer { width: min(100%, 18rem); margin-top: 2rem; }
+  .sec { grid-template-columns: 1fr; }
+  .sec > h2 { line-height: 1.6; margin-bottom: .25rem; }
+}
+</style>
+
+</body>
+</html>
