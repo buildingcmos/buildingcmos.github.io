@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CMOS: Chips Made by Olin Students</title>
-<meta name="claude:search" content="The website of CMOS (Chips Made by Olin Students), a student-run project at Olin College of Engineering building a small chip fab out of open-source tools. A short page: a dark blue hero with the headline Make a chip by hand and a wafer map whose dies spell cmos, a zoomed-in wafer whose square dies carry the goal and the three things the project stands for, then side-by-side calls to join (students) and back (supporters), and a footer with docs and social links. A club or project landing page.">
-<meta name="description" content="CMOS is a student-run project at Olin College of Engineering. We're building a small chip fab out of open-source tools, so that any undergrad can make a chip by hand.">
+<meta name="claude:search" content="The website of CMOS (Chips Made by Olin Students), a student-run project at Olin College of Engineering building a small chip fab out of open-source tools. A short page: a dark blue hero with the headline Make a chip by hand and a wafer map whose dies spell cmos, a zoomed-in wafer whose square dies carry the goal and the three things the project stands for, with calls to join (students) and back (supporters) as wide dies on the same wafer, and a footer with docs and social links. A club or project landing page.">
+<meta name="description" content="Chips Made by Olin Students (CMOS) is a student-run project at Olin College of Engineering. We're building a small chip fab out of open-source tools, so that any undergrad can make a chip by hand.">
 <meta name="theme-color" content="#FBF9F3">
 <link rel="icon" href="data:image/svg+xml,{{FAVICON}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,9 +61,7 @@ a:hover .arrow { transform: translate(.15em, -.15em); }
 <style>
 /* hero: the whole first screen is the navy band. huge headline left, the wafer map right, white dies on navy */
 .hero { background: var(--navy); color: #FFFFFF; padding-bottom: clamp(3rem, 8vw, 6rem); }
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
-.brand { display: inline-flex; color: #FFFFFF; line-height: 0; }
-.brand svg { display: block; width: 150px; height: auto; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 1rem 2rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; font: 800 12px/1.6 var(--mono); }
 .nav > a:not(.pill) { color: #FFFFFF; text-decoration: none; }
 .nav > a:not(.pill):hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--lime); }
@@ -97,7 +95,6 @@ a:hover .arrow { transform: translate(.15em, -.15em); }
 </style>
 <header class="hero" id="top">
   <div class="wrap top">
-    <a class="brand" href="#top" aria-label="CMOS, top of page"><svg viewBox="0 0 348.76 120" aria-hidden="true" focusable="false"><use href="#lockup"/></svg></a>
     <nav class="nav" aria-label="Site">
       <a href="https://github.com/buildingcmos/wiki/wiki">Docs</a>
       <a href="https://discord.gg/Py6aJ8su">Discord</a>
@@ -108,7 +105,7 @@ a:hover .arrow { transform: translate(.15em, -.15em); }
   <div class="wrap hero-in">
     <div>
       <h1>Make a chip <span class="hl">by hand.</span></h1>
-      <p class="lede">CMOS is a student-run project at Olin College of Engineering. We're building a small chip fab out of open-source tools, so that any undergrad can take a chip from design to finished die, by hand.</p>
+      <p class="lede">Chips Made by Olin Students (CMOS) is a student-run project at Olin College of Engineering. We're building a small chip fab out of open-source tools, so that any undergrad can take a chip from design to finished die, by hand.</p>
       <div class="ctas">
         <a class="pill lime" href="https://discord.gg/Py6aJ8su">Build with us<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="pill ghost" href="https://github.com/buildingcmos/wiki/wiki">Read the docs<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -124,8 +121,8 @@ a:hover .arrow { transform: translate(.15em, -.15em); }
 /* a zoomed-in wafer: the four ideas are square dies, set among blank dies on the same grid.
    the top of the field is cut by the wafer's edge, the bottom fades out as if it carries on */
 .zoom { --pad: clamp(1.25rem, 4vw, 2.5rem); --g: 14px; --arc: 1.25rem;
-  --cols: 10; --rows: 4; --r: 80rem; --cell: min(16.5rem, (min(100vw, 70rem) - 2 * var(--pad) - 3 * var(--g)) / 4);
-  padding-top: clamp(3.5rem, 8vw, 6rem); overflow: hidden; }
+  --cols: 10; --rows: 5; --r: 80rem; --cell: min(16.5rem, (min(100vw, 70rem) - 2 * var(--pad) - 3 * var(--g)) / 4);
+  padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(1.5rem, 4vw, 3rem); overflow: hidden; }
 .sec-h { margin-bottom: 1.5rem; font: 800 clamp(1.6rem, 3.6vw, 2.4rem)/1.1 var(--mono); letter-spacing: -.035em; text-wrap: balance; }
 .field-wrap { position: relative; }
 .field-wrap .edge { position: absolute; top: var(--arc); left: 50%; width: calc(2 * var(--r)); height: calc(2 * var(--r)); margin-left: calc(-1 * var(--r));
@@ -136,7 +133,7 @@ a:hover .arrow { transform: translate(.15em, -.15em); }
   -webkit-mask-image: linear-gradient(#000 calc(100% - var(--cell) * .85), transparent); mask-image: linear-gradient(#000 calc(100% - var(--cell) * .85), transparent); }
 .f { border-radius: 4px; background: #ECE8DD; transition: background-color .9s var(--ease); }
 .f:hover { background: #CFE4F3; transition-duration: 0s; }
-.f:nth-of-type(n+34) { display: none; }
+.f:nth-of-type(n+40) { display: none; }
 .tile { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; border-radius: 4px; overflow: hidden;
   padding: clamp(1rem, 9cqi, 1.5rem); }
 .tile h3 { margin-bottom: .4em; font: 800 clamp(1rem, 8.5cqi, 1.4rem)/1.15 var(--mono); letter-spacing: -.03em; }
@@ -150,19 +147,30 @@ a:hover .arrow { transform: translate(.15em, -.15em); }
 .t-open a { color: #FFFFFF; font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .t-zero { grid-column: 6; grid-row: 3; background: var(--lime); color: var(--ink); }
 .t-hand .die, .t-zero .die { background: var(--ink); }
+/* the two calls are double dies, two wide and one tall, in a row under the others */
+.call h2 { margin-bottom: .4em; font: 800 clamp(1.3rem, 5.5cqi, 2rem)/1.05 var(--mono); letter-spacing: -.04em; }
+.call p { max-width: 34rem; margin-bottom: .75rem; font-size: clamp(12.5px, 3cqi, 15px); }
+.call .pill { align-self: flex-start; }
+.c-join { grid-column: 4 / span 2; grid-row: 4; background: var(--navy); color: #FFFFFF; }
+.c-join p { color: rgba(255, 255, 255, .86); }
+.c-back { grid-column: 6 / span 2; grid-row: 4; background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--ink); }
+.c-back p { color: var(--muted); }
 .t-open .die { background: #FFFFFF; }
 @media (max-width: 64rem) {
-  .zoom { --cols: 8; --rows: 6; --r: 100rem; --cell: min(20rem, (100vw - 2 * var(--pad) - var(--g)) / 2); }
-  .f:nth-of-type(n+34) { display: block; }
+  .zoom { --cols: 8; --rows: 8; --r: 100rem; --cell: min(20rem, (100vw - 2 * var(--pad) - var(--g)) / 2); }
+  .f:nth-of-type(n+40) { display: block; }
+  .c-join { grid-column: 4 / span 2; grid-row: 6; } .c-back { grid-column: 4 / span 2; grid-row: 7; }
   .t-goal { grid-column: 4 / span 2; grid-row: 2 / span 2; }
   .t-hand { grid-column: 4; grid-row: 4; } .t-open { grid-column: 5; grid-row: 4; } .t-zero { grid-column: 4; grid-row: 5; }
 }
 @media (max-width: 40rem) {
   .zoom { --cols: 3; --r: 90rem; --cell: min(24rem, 100vw - 2 * var(--pad)); }
   /* on a phone the blank rows above and below are slivers, so the four dies stay close together */
-  .field { grid-template-rows: calc(var(--cell) * .3) repeat(4, var(--cell)) calc(var(--cell) * .35);
+  .field { grid-template-rows: calc(var(--cell) * .3) repeat(6, var(--cell)) calc(var(--cell) * .35);
     -webkit-mask-image: linear-gradient(#000 calc(100% - var(--cell) * .35), transparent); mask-image: linear-gradient(#000 calc(100% - var(--cell) * .35), transparent); }
-  .f:nth-of-type(n+15) { display: none; }
+  .f:nth-of-type(n+19) { display: none; }
+  .c-join { grid-column: 2; grid-row: 6; } .c-back { grid-column: 2; grid-row: 7; }
+  .call p { font-size: 14px; }
   .t-goal { grid-column: 2; grid-row: 2; }
   .t-hand { grid-column: 2; grid-row: 3; } .t-open { grid-column: 2; grid-row: 4; } .t-zero { grid-column: 2; grid-row: 5; }
 }
@@ -182,34 +190,21 @@ a:hover .arrow { transform: translate(.15em, -.15em); }
       <article class="tile t-hand"><span class="die" aria-hidden="true"></span><div><h3>By hand</h3><p>Most engineers who design chips never watch one get made. We want students to run every step themselves.</p></div></article>
       <article class="tile t-open"><span class="die" aria-hidden="true"></span><div><h3>Open-source</h3><p>We build on <a href="https://docs.hackerfab.org/">Hacker Fab<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>, the open-source fab project from Carnegie Mellon, and we publish whatever we change.</p></div></article>
       <article class="tile t-zero"><span class="die" aria-hidden="true"></span><div><h3>From zero</h3><p>We're starting from nothing and writing it all down, from safety sign-off to the prices we actually paid.</p></div></article>
-      <i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i>
+      <section class="tile call c-join" id="join" aria-labelledby="join-t">
+    <div><h2 id="join-t">Join us</h2>
+    <p>We're just getting started, so most of the interesting decisions are still open. You don't need fab experience. If you want to build tools, write docs, or just see how a chip gets made, say hi on Discord and ask us what you can start working on. Everyone starts somewhere.</p></div>
+    <a class="pill lime" href="https://discord.gg/Py6aJ8su">Join the Discord<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+      <section class="tile call c-back" id="back" aria-labelledby="back-t">
+    <div><h2 id="back-t">Back us</h2>
+    <p>We're building a fab from the ground up, and sponsors help put real tools in students' hands. We document every step, so you'll see exactly what your support builds. If you'd like to back student chipmaking at Olin, we'd love to hear from you.</p></div>
+    <a class="pill ink" href="mailto:lcondearaujo@olin.edu">Get in touch<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+      <i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i><i class="f" aria-hidden="true"></i>
     </div>
   </div>
 </section>
 
-<style>
-/* two calls, side by side: students join, backers back */
-.calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-bottom: clamp(4rem, 9vw, 7rem); }
-.call { padding: clamp(1.75rem, 4vw, 2.75rem); border-radius: 14px; }
-.call h2 { margin-bottom: 1rem; font: 800 clamp(1.6rem, 3.6vw, 2.4rem)/1.05 var(--mono); letter-spacing: -.04em; }
-.call p { max-width: 32rem; margin-bottom: 1.75rem; }
-.c-join { background: var(--navy); color: #FFFFFF; }
-.c-join p { color: rgba(255, 255, 255, .86); }
-.c-back { border: 2px solid var(--ink); }
-.c-back p { color: var(--muted); }
-</style>
-<div class="calls wrap">
-  <section class="call c-join" id="join" aria-labelledby="join-t">
-    <h2 id="join-t">Join us</h2>
-    <p>We're just getting started, so most of the interesting decisions are still open. You don't need fab experience. If you want to build tools, write docs, or just see how a chip gets made, say hi on Discord and ask us what you can start working on. Everyone starts somewhere.</p>
-    <a class="pill lime" href="https://discord.gg/Py6aJ8su">Join the Discord<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-  </section>
-  <section class="call c-back" id="back" aria-labelledby="back-t">
-    <h2 id="back-t">Back us</h2>
-    <p>We're building a fab from nothing, and we write down what it costs. If you'd like to support student chipmaking at Olin, come talk to us.</p>
-    <a class="pill ink" href="mailto:lcondearaujo@olin.edu">Get in touch<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-  </section>
-</div>
 </main>
 
 <style>
@@ -245,7 +240,6 @@ a:hover .arrow { transform: translate(.15em, -.15em); }
 @media (max-width: 52rem) {
   .hero-in { grid-template-columns: minmax(0, 1fr); }
   .wafer { max-width: 30rem; }
-  .calls { grid-template-columns: minmax(0, 1fr); }
   .foot-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-in > div:first-child { grid-column: span 2; }
 }

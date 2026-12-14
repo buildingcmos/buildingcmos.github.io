@@ -110,7 +110,7 @@ def favicon():
 
 
 # ---------------------------------------------------------------- wafer map
-# 24 x 24 grid on a pitch of 10, dies 8.6 wide, so the gaps between them read as a grid
+# 24 rows on a pitch of 10, dies 8.6 tall, so the gaps between them read as a grid
 # (O is the gap on each side of a die). the letters are one die thick. there is at least
 # one whole die of wafer between the word and the edge all the way round. the flat sits
 # at 92% of the radius, which leaves 23 rows of dies: an odd count, so the 5-row word
@@ -118,20 +118,27 @@ def favicon():
 N, P, D = 24, 10, 8.6
 O = (P - D) / 2
 R = N * P / 2
+# dies are wider than they are tall, like most real dies: 21 columns across the same
+# 240 wide wafer (a pitch of about 11.4). the gap between columns is a thin 0.8 so the
+# dies read wide; the 1.4 gap between rows keeps them reading as rows
+NC = 21
+PX = N * P / NC
+DX = PX - 0.8
+OX = (PX - DX) / 2
 FLAT = R + 0.92 * R
 
 GLYPHS = {
-    "c": [".XXX", "X...", "X...", "X...", ".XXX"],
-    "m": ["XXXX.", "X.X.X", "X.X.X", "X.X.X", "X.X.X"],
-    "o": [".XX.", "X..X", "X..X", "X..X", ".XX."],
-    "s": [".XXX", "X...", ".XX.", "...X", "XXX."],
+    "c": ["XXX", "X..", "X..", "X..", "XXX"],
+    "m": ["XXXXX", "X.X.X", "X.X.X", "X.X.X", "X.X.X"],
+    "o": ["XXX", "X.X", "X.X", "X.X", "XXX"],
+    "s": ["XXX", "X..", "XXX", "..X", "XXX"],
 }
 WORD, GAP, ROW0 = "cmos", 1, 9
 
 
 def on_wafer(c, r):
-    x0, y0 = c * P + O, r * P + O
-    x1, y1 = x0 + D, y0 + D
+    x0, y0 = c * PX + OX, r * P + O
+    x1, y1 = x0 + DX, y0 + D
     if y1 > FLAT:
         return False
     return all((x - R) ** 2 + (y - R) ** 2 <= (R - 0.5) ** 2 for x in (x0, x1) for y in (y0, y1))
@@ -157,9 +164,9 @@ def row_path(cols_by_row):
 
 
 def wafer_map(seed):
-    dies = {(c, r) for c in range(N) for r in range(N) if on_wafer(c, r)}
+    dies = {(c, r) for c in range(NC) for r in range(N) if on_wafer(c, r)}
     width = sum(len(GLYPHS[ch][0]) for ch in WORD) + GAP * (len(WORD) - 1)
-    col0 = (N - width) // 2
+    col0 = (NC - width) // 2
     passed, c = set(), col0
     for ch in WORD:
         g = GLYPHS[ch]
@@ -169,6 +176,8 @@ def wafer_map(seed):
                     passed.add((c + i, ROW0 + r))
         c += len(g[0]) + GAP
     assert passed <= dies, "the word runs off the wafer"
+    rows = range(ROW0, ROW0 + len(GLYPHS[WORD[0]]))
+    assert all((col0 - 1, r) in dies and (col0 + width, r) in dies for r in rows), "the word touches the edge"
 
     # 9 binned dies: inside the edge, clear of the word, never touching
     rng = random.Random(seed)
@@ -191,12 +200,12 @@ def wafer_map(seed):
     # every die is its own rect, so each one can answer the pointer on its own
     plain = dies - passed - set(bins)
     cells = "".join(
-        f'<rect class="{cls}" x="{n(c * P + O)}" y="{n(r * P + O)}" width="{n(D)}" height="{n(D)}"/>'
+        f'<rect class="{cls}" x="{n(c * PX + OX)}" y="{n(r * P + O)}" width="{n(DX)}" height="{n(D)}"/>'
         for cls, group in (("plain", plain), ("pass", passed))
         for c, r in sorted(group, key=lambda d: (d[1], d[0]))
     )
     rects = "".join(
-        f'<rect class="b{i % 3 + 1}" style="--i:{i}" x="{n(c * P + O)}" y="{n(r * P + O)}" width="{n(D)}" height="{n(D)}"/>'
+        f'<rect class="b{i % 3 + 1}" style="--i:{i}" x="{n(c * PX + OX)}" y="{n(r * P + O)}" width="{n(DX)}" height="{n(D)}"/>'
         for i, (c, r) in enumerate(bins)
     )
     rr = R + 8
