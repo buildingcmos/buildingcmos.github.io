@@ -110,12 +110,12 @@ def favicon():
 
 
 # ---------------------------------------------------------------- wafer map
-# 24 x 24 grid on a pitch of 10, dies 8 wide, so the gaps between them read as a grid
+# 24 x 24 grid on a pitch of 10, dies 8.6 wide, so the gaps between them read as a grid
 # (O is the gap on each side of a die). the letters are one die thick. there is at least
 # one whole die of wafer between the word and the edge all the way round. the flat sits
 # at 92% of the radius, which leaves 23 rows of dies: an odd count, so the 5-row word
 # sits exactly in the middle.
-N, P, D = 24, 10, 8
+N, P, D = 24, 10, 8.6
 O = (P - D) / 2
 R = N * P / 2
 FLAT = R + 0.92 * R
@@ -188,8 +188,13 @@ def wafer_map(seed):
     assert len(bins) == 9
     bins.sort(key=lambda d: (d[1], d[0]))  # probe order: row by row
 
+    # every die is its own rect, so each one can answer the pointer on its own
     plain = dies - passed - set(bins)
-    by_row = lambda s: {r: [c for c, rr in s if rr == r] for r in {rr for _, rr in s}}
+    cells = "".join(
+        f'<rect class="{cls}" x="{n(c * P + O)}" y="{n(r * P + O)}" width="{n(D)}" height="{n(D)}"/>'
+        for cls, group in (("plain", plain), ("pass", passed))
+        for c, r in sorted(group, key=lambda d: (d[1], d[0]))
+    )
     rects = "".join(
         f'<rect class="b{i % 3 + 1}" style="--i:{i}" x="{n(c * P + O)}" y="{n(r * P + O)}" width="{n(D)}" height="{n(D)}"/>'
         for i, (c, r) in enumerate(bins)
@@ -203,9 +208,7 @@ def wafer_map(seed):
         'aria-label="A wafer map: dies arranged in a circle with a flat at the bottom. The dark blue dies spell CMOS, '
         'and a few blue, magenta and lime dies are scattered around.">'
         f'<path class="edge" d="{edge}"/>'
-        f'<path class="plain" d="{row_path(by_row(plain))}"/>'
-        f'<path class="pass" d="{row_path(by_row(passed))}"/>'
-        f"{rects}</svg>"
+        f"{cells}{rects}</svg>"
     )
     return svg, len(dies), len(passed), len(bins)
 
