@@ -21,7 +21,7 @@ Undergraduates running every fab step themselves, on the open-source Hacker Fab 
 
 ## Operating Context
 
-- Community lives on Discord (https://discord.gg/Py6aJ8su). Docs live on the GitHub wiki (https://github.com/buildingcmos/wiki/wiki).
+- Community lives on Discord (https://discord.gg/Py6aJ8su). Docs live on the wiki (https://buildingcmos.github.io/wiki).
 - Social: X (https://x.com/buildingcmos), GitHub (https://github.com/buildingcmos).
 - The project is just getting started: most decisions are still open.
 
